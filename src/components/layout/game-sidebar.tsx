@@ -55,7 +55,7 @@ export function GameSidebar({
         >
           <div className="flex items-center justify-center size-[68px] overflow-hidden shrink-0">
             <Image 
-              src="/Bluebaglogo.png" 
+              src="/bluebaglogo-processed.png" 
               alt="BlueBag Logo" 
               width={68} 
               height={68} 

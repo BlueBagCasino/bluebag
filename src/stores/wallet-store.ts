@@ -39,7 +39,7 @@ function roundCurrency(value: number) {
 }
 
 // Queue to prevent race conditions when settleBet fires before placeBet finishes
-const pendingServerBets = new Map<string, Promise<any>>();
+const pendingServerBets = new Map<string, Promise<unknown>>();
 
 export const useWalletStore = create<WalletState>()(
   persist(

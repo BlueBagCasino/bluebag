@@ -65,9 +65,9 @@ export function WithdrawModal({ open, onClose }: WithdrawModalProps) {
       useWalletStore.setState((state) => ({ balance: state.balance - val }));
       
       setStatus("success");
-    } catch (err: any) {
+    } catch (err: unknown) {
       setStatus("error");
-      setErrorMsg(err.message);
+      setErrorMsg(err instanceof Error ? err.message : 'Unknown error');
     }
   }
 

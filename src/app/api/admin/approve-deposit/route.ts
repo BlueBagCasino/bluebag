@@ -48,8 +48,8 @@ export async function POST(request: NextRequest) {
   }
 
   // 3. Calculate new balance based on wallet's active currency
-  let depositAmountInr = deposit.amount_inr || 0;
-  let depositAmountUsd = deposit.amount_usd || 0;
+  const depositAmountInr = deposit.amount_inr || 0;
+  const depositAmountUsd = deposit.amount_usd || 0;
 
   let amountToCreditActive = 0;
   if (wallet.currency === "INR") {

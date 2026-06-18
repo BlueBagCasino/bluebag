@@ -49,8 +49,8 @@ export async function POST(req: Request) {
     }
 
     // 4. Refund balance to active currency
-    let refundInr = withdrawal.amount_inr || 0;
-    let refundUsd = withdrawal.amount_usd || 0;
+    const refundInr = withdrawal.amount_inr || 0;
+    const refundUsd = withdrawal.amount_usd || 0;
 
     let refundAmountActive = 0;
     if (wallet.currency === "INR") {
@@ -68,7 +68,7 @@ export async function POST(req: Request) {
 
     return NextResponse.json({ success: true, refunded: refundAmountActive });
 
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message || "Unknown error" }, { status: 500 });
+  } catch (err: unknown) {
+    return NextResponse.json({ error: err instanceof Error ? err.message : "Unknown error" }, { status: 500 });
   }
 }

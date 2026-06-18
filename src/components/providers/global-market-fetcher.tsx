@@ -16,7 +16,7 @@ export function GlobalMarketFetcher() {
           const markets = await res.json();
           // Transform if necessary, or just init
           // Supabase returns snake_case, we need camelCase for our store
-          const formattedMarkets = markets.map((m: any) => ({
+          const formattedMarkets = markets.map((m: { id: string; title: string; category: string; image_url: string; rules: string; options: unknown[]; total_volume_usd: number; total_volume_inr: number; end_date: string }) => ({
             id: m.id,
             title: m.title,
             category: m.category,

@@ -73,8 +73,8 @@ export function MarketDetail({ market, onBack }: { market: Market; onBack: () =>
 
       setSelectedOutcome(null);
       setBetAmount("10");
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Unknown error');
     } finally {
       setIsLoading(false);
     }
