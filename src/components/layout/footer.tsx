@@ -9,12 +9,12 @@ export function Footer() {
           {/* Brand & Social */}
           <div className="col-span-2 md:col-span-1">
             <div className="flex items-center gap-2 mb-4">
-              <div className="flex items-center justify-center size-10 overflow-hidden shrink-0">
+              <div className="flex items-center justify-center size-[76px] sm:size-10 overflow-hidden shrink-0">
                 <Image 
-                  src="/Bluebaglogo.png" 
+                  src="/bluebaglogo-processed.png" 
                   alt="BlueBag Logo" 
-                  width={40} 
-                  height={40} 
+                  width={76} 
+                  height={76} 
                   className="object-contain w-full h-full" 
                 />
               </div>

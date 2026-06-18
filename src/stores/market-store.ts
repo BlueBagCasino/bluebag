@@ -119,6 +119,7 @@ type MarketStore = {
   initMarkets: (markets: Market[]) => void;
   updateMarket: (marketId: string, payload: Partial<Market>) => void;
   removeMarket: (id: string) => void;
+  addMarket: (marketData: Omit<Market, "id" | "totalVolumeUSD" | "totalVolumeINR" | "recentBets">) => void;
 };
 
 export const useMarketStore = create<MarketStore>((set) => ({
@@ -179,7 +180,7 @@ export const useMarketStore = create<MarketStore>((set) => ({
     }));
   },
 
-  addMarket: (marketData) => {
+  addMarket: (marketData: Omit<Market, "id" | "totalVolumeUSD" | "totalVolumeINR" | "recentBets">) => {
     set((state) => ({
       markets: [
         {

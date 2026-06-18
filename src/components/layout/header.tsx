@@ -28,7 +28,7 @@ export function Header({ sidebarWidth, onGameChange }: HeaderProps) {
   const [accountModalOpen, setAccountModalOpen] = useState(false);
   const [accountTab, setAccountTab] = useState<AccountTab>("profile");
   const [notificationsOpen, setNotificationsOpen] = useState(false);
-  const [notifications, setNotifications] = useState<any[]>([]);
+  const [notifications, setNotifications] = useState<{ id: string; type: string; amount: number; currency: string; status: string; dateStr: string }[]>([]);
   const [loadingNotifs, setLoadingNotifs] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const userMenuRef = useRef<HTMLDivElement>(null);
@@ -120,7 +120,7 @@ export function Header({ sidebarWidth, onGameChange }: HeaderProps) {
             >
               <div className="flex items-center justify-center size-[76px] sm:size-10 overflow-hidden shrink-0">
                 <Image 
-                  src="/Bluebaglogo.png" 
+                  src="/bluebaglogo-processed.png" 
                   alt="BlueBag Logo" 
                   width={76} 
                   height={76} 
@@ -253,7 +253,7 @@ export function Header({ sidebarWidth, onGameChange }: HeaderProps) {
                             <div key={tx.id} className="mb-1 rounded-md bg-white/[0.02] p-2 text-xs">
                               <div className="flex justify-between items-center mb-1">
                                 <span className={tx.type === "Deposit" ? "text-brand font-semibold" : "text-white font-semibold"}>{tx.type}</span>
-                                <span className="font-mono text-white">{formatMoney(tx.amount, tx.currency)}</span>
+                                <span className="font-mono text-white">{formatMoney(tx.amount, tx.currency as "INR" | "USD")}</span>
                               </div>
                               <div className="flex justify-between items-center text-[10px] text-muted">
                                 <span className="capitalize">{tx.status}</span>

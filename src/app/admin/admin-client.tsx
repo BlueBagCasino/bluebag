@@ -408,7 +408,7 @@ export function AdminDashboardClient({
                     totalVolumeINR: dbMarket.total_volume_inr,
                     endDate: new Date(dbMarket.end_date).getTime(),
                     recentBets: []
-                  } as any);
+                  } as import("@/stores/market-store").Market);
 
                   alert("Market added successfully!");
                   setTitle("");
@@ -416,8 +416,8 @@ export function AdminDashboardClient({
                   setImageUrl("");
                   setInitialLiquidity("50");
                   setOptions([{ name: "Yes", yesPrice: "0.50" }]);
-                } catch (err: any) {
-                  alert("Failed to add market: " + err.message);
+                } catch (err) {
+                  alert("Failed to add market: " + (err instanceof Error ? err.message : String(err)));
                 }
               }}
             >
@@ -605,8 +605,8 @@ export function AdminDashboardClient({
                           try {
                             const res = await fetch(`/api/admin/markets/${m.id}`, { method: "DELETE" });
                             if (!res.ok) throw new Error("Delete failed");
-                          } catch (err: any) {
-                            alert("Failed to delete from DB: " + err.message);
+                          } catch (err) {
+                            alert("Failed to delete from DB: " + (err instanceof Error ? err.message : String(err)));
                             return;
                           }
                         }

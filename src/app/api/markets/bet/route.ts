@@ -64,7 +64,7 @@ export async function POST(req: Request) {
     let sharesToUser = 0;
     let targetOptionFound = false;
 
-    const updatedOptions = market.options.map((opt: any) => {
+    const updatedOptions = market.options.map((opt: { id: string; poolYes?: string; poolNo?: string; volumeUSD?: number; volumeINR?: number; [key: string]: unknown }) => {
       if (opt.id !== optionId) return opt;
       targetOptionFound = true;
 
@@ -180,7 +180,7 @@ export async function POST(req: Request) {
 
     return NextResponse.json({ success: true, market: updatedMarket, sharesReceived: sharesToUser });
 
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message || "Unknown error" }, { status: 500 });
+  } catch (err: unknown) {
+    return NextResponse.json({ error: err instanceof Error ? err.message : "Unknown error" }, { status: 500 });
   }
 }
